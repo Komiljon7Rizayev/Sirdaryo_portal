@@ -61,7 +61,7 @@ function logoH(t,time){ // returns {svg,W,H}; time in seconds (null = static ful
  const F=M.F,LS=M.LS,SW=M.SW;
  const xG=x,xe=xG+M.wG,xo=xe+M.we,xt=xo+M.wo,xs=xt+M.wt+M.sp-6,xl=xs+SW+M.sp-4,xend=xl+M.wl;
  const ocx=xo+M.wo/2-LS/2,ocy=B-M.XH/2,oR=M.oW/2*1.07, sx=xs+SW/2, sy=B-M.ASC-62;
- const HD=!!window.HANDLE; const W=Math.round(xend+Mg), H=HD?1130:860;
+ const HD=!!window.HANDLE; const W=Math.round(xend+Mg), H=HD?1250:860;
  const P0=[ocx+oR*0.55,ocy-oR*0.95], P1=[(ocx+sx)/2,B-M.ASC-280], P2=[sx-62,sy-22];
  const q=(u)=>[(1-u)*(1-u)*P0[0]+2*(1-u)*u*P1[0]+u*u*P2[0],(1-u)*(1-u)*P0[1]+2*(1-u)*u*P1[1]+u*u*P2[1]];
  const sb=backOut((T-0.0)/0.7), tr=ease((T-0.45)/0.9), tu=ease((T-1.25)/1.0), tg=ease((T-1.7)/0.7), sg=st?1:clamp((T-2.25)/0.3);
@@ -94,6 +94,8 @@ function logoH(t,time){ // returns {svg,W,H}; time in seconds (null = static ful
    const li=(ix,iy)=>`<rect x="${ix}" y="${iy}" width="52" height="52" rx="10" fill="${t.ink}"/><text x="${ix+26}" y="${iy+41}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="38" fill="${t.mono?'#000':'#0b1630'}">in</text>`;
    s+=pill(B+300, st?1:ease((T-2.65)/0.6), ig, '@geotahlil.uz');
    s+=pill(B+420, st?1:ease((T-3.0)/0.6), li, 'Komiljon Rizayev');
+   const yt=(ix,iy)=>`<rect x="${ix}" y="${iy+6}" width="52" height="40" rx="11" fill="${t.ink}"/><path d="M${ix+21} ${iy+16} L${ix+36} ${iy+26} L${ix+21} ${iy+36} Z" fill="${t.mono?'#000':'#0b1630'}"/>`;
+   s+=pill(B+540, st?1:ease((T-3.35)/0.6), yt, '@geotahlil_uz');
  }
  return {svg:s,W,H};
 }

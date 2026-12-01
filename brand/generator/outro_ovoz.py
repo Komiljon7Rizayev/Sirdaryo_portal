@@ -60,7 +60,7 @@ n=int(1.6*SR); tt=np.arange(n)/SR
 ch=(np.sin(2*np.pi*587.33*tt)+np.sin(2*np.pi*880*tt)*.6+np.sin(2*np.pi*1174.66*tt)*.3)*env(n,0.01,0.6)*0.10
 add(ch,1.95,0.0)
 # 8) Instagram handle appears ~2.7s: soft two-note pluck
-for k,(fr,st_) in enumerate([(880,2.72),(1318.51,2.84),(1174.66,3.07),(1760,3.19)]):
+for k,(fr,st_) in enumerate([(880,2.72),(1318.51,2.84),(1174.66,3.07),(1760,3.19),(1318.51,3.42),(1975.53,3.54)]):
     n=int(0.9*SR); tt=np.arange(n)/SR
     pl=(np.sin(2*np.pi*fr*tt)+0.25*np.sin(2*np.pi*fr*3*tt))*np.minimum(tt/0.003,1)*np.exp(-tt/0.22)*0.13
     add(pl,st_,-0.15+0.1*k)
