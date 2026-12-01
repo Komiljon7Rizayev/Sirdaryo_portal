@@ -45,11 +45,12 @@ Shrift: **Manrope** ExtraBold 800 (yozuv), Bold 700 (shior). OFL litsenziyasi.
   Logo kirish qismidan keyin animatsiya bilan paydo bo'ladi va oxirida so'nadi.
   Video oxiriga kosmik fonda **6 soniyalik logo animatsiyasi** qo'shiladi
   (muhr aylanib chiqadi → yozuv ochiladi → sun'iy yo'ldosh uchib "i" ustiga qo'nadi → shior →
-  **Instagram manzili `@geotahlil.uz`** tilla hoshiyali "pill" ichida paydo bo'ladi).
-  **Instagram manzili outroda har doim bo'lishi shart.**
+  **Instagram `@geotahlil.uz`**, so'ng **LinkedIn `Komiljon Rizayev`** tilla hoshiyali
+  "pill"lar ichida ketma-ket paydo bo'ladi).
+  **Instagram va LinkedIn manzillari outroda har doim bo'lishi shart.**
   Tayyor outrolar: `video/geotahlil_outro_1080x1350.mp4` (4:5 post),
   `video/geotahlil_outro_1080x1920.mp4` (Reels 9:16). Ovoz: `video/geotahlil_logo_ovozi.mp3`
-  (whoosh → shimmer → uchish → "i" ga qo'nganda ping (2,08 s) → bip-bip → handle pluck).
+  (whoosh → shimmer → uchish → "i" ga qo'nganda ping (2,08 s) → bip-bip → Instagram va LinkedIn pluck'lari).
 - **Instagram profili:** faqat GT muhri (`muhr/geotahlil_profil_rasmi_1080.jpg`).
 - Logotip ranglari, shakli va nisbatlari o'zgartirilmaydi.
 
