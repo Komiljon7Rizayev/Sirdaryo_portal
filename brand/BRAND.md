@@ -49,7 +49,7 @@ Shrift: **Manrope** ExtraBold 800 (yozuv), Bold 700 (shior). OFL litsenziyasi.
   tilla hoshiyali "pill"lar ichida ketma-ket paydo bo'ladi).
   **Instagram, LinkedIn va YouTube manzillari outroda har doim bo'lishi shart.**
   Tayyor outrolar: `video/geotahlil_outro_1080x1350.mp4` (4:5 post),
-  `video/geotahlil_outro_1080x1920.mp4` (Reels 9:16). Ovoz: `video/geotahlil_logo_ovozi.mp3`
+  `video/geotahlil_outro_1080x1920.mp4` (Reels 9:16), `video/geotahlil_outro_1920x1080.mp4` (YouTube 16:9). Ovoz: `video/geotahlil_logo_ovozi.mp3`
   (whoosh → shimmer → uchish → "i" ga qo'nganda ping (2,08 s) → bip-bip → Instagram, LinkedIn va YouTube pluck'lari).
 - **Instagram profili:** faqat GT muhri (`muhr/geotahlil_profil_rasmi_1080.jpg`).
 - Logotip ranglari, shakli va nisbatlari o'zgartirilmaydi.
