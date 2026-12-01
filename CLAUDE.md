@@ -13,6 +13,5 @@ Foydalanuvchining barcha xaritalari, postlari, videolari va ma'lumot materiallar
   oxirida ovozli logo animatsiyasi `brand/video/geotahlil_outro_*.mp4` —
   unda Instagram **@geotahlil.uz**, LinkedIn **Komiljon Rizayev** va YouTube **@geotahlil_uz**
   har doim chiqadi.
-- Instagram videolarida burchakdagi panelda logo ostida Instagram, LinkedIn va YouTube
-  manzillari video davomida doim ko'rinib turadi (`brand/generator/video_brendlash.sh`).
+- Burchakdagi panel kichik, faqat logo; manzillar faqat oxirgi outroda (`brand/generator/video_brendlash.sh`).
 - Yangi logo varianti o'ylab topmang; ranglar va shakl `BRAND.md` dagidek.

@@ -43,9 +43,8 @@ Shrift: **Manrope** ExtraBold 800 (yozuv), Bold 700 (shior). OFL litsenziyasi.
 - **Videolar:** o'ng yuqori burchakda kichik (video kengligining ~30%) yarim shaffof
   to'q panel (`rgba(28,28,30,.55)`, radius 16, ingichka oq hoshiya) ichida `oq` logo.
   Logo kirish qismidan keyin animatsiya bilan paydo bo'ladi va oxirida so'nadi.
-  **Instagram videolarida panel ichida, logo ostida doim uchta manzil turadi:**
-  Instagram `@geotahlil.uz`, LinkedIn `Komiljon Rizayev`, YouTube `@geotahlil_uz`
-  (`video/overlay/handles.png`, panel `video/overlay/panel_tall.png`, 332×262 px, 4:5 kadrda x=703, y=45).
+  Panel kichik: 248×124 px (`video/overlay/panel_small.png`), logo kengligi 224 px, 4:5 kadrda x=787, y=45.
+  Ijtimoiy tarmoq manzillari burchakda **ko'rsatilmaydi** — faqat oxirgi outroda chiqadi.
   Tayyor skript: `generator/video_brendlash.sh kirish.mp4 nom [logo_boshlanish_s]`.
   Video oxiriga kosmik fonda **6 soniyalik logo animatsiyasi** qo'shiladi
   (muhr aylanib chiqadi → yozuv ochiladi → sun'iy yo'ldosh uchib "i" ustiga qo'nadi → shior →
