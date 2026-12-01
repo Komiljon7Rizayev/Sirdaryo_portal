@@ -61,7 +61,7 @@ function logoH(t,time){ // returns {svg,W,H}; time in seconds (null = static ful
  const F=M.F,LS=M.LS,SW=M.SW;
  const xG=x,xe=xG+M.wG,xo=xe+M.we,xt=xo+M.wo,xs=xt+M.wt+M.sp-6,xl=xs+SW+M.sp-4,xend=xl+M.wl;
  const ocx=xo+M.wo/2-LS/2,ocy=B-M.XH/2,oR=M.oW/2*1.07, sx=xs+SW/2, sy=B-M.ASC-62;
- const W=Math.round(xend+Mg), H=860;
+ const HD=!!window.HANDLE; const W=Math.round(xend+Mg), H=HD?1010:860;
  const P0=[ocx+oR*0.55,ocy-oR*0.95], P1=[(ocx+sx)/2,B-M.ASC-280], P2=[sx-62,sy-22];
  const q=(u)=>[(1-u)*(1-u)*P0[0]+2*(1-u)*u*P1[0]+u*u*P2[0],(1-u)*(1-u)*P0[1]+2*(1-u)*u*P1[1]+u*u*P2[1]];
  const sb=backOut((T-0.0)/0.7), tr=ease((T-0.45)/0.9), tu=ease((T-1.25)/1.0), tg=ease((T-1.7)/0.7), sg=st?1:clamp((T-2.25)/0.3);
@@ -85,6 +85,14 @@ function logoH(t,time){ // returns {svg,W,H}; time in seconds (null = static ful
    if(sg>0){ s+=`<g fill="none" stroke="${t.acc}" stroke-width="4.5" stroke-linecap="round" opacity="${sg}"><path d="M${sx-14} ${sy+46} q14 11 28 0"/><path d="M${sx-25} ${sy+60} q25 18 50 0" opacity="${st?1:clamp((T-2.45)/0.3)}"/></g>`;}
  }
  s+=`<g opacity="${tg}" transform="translate(${(1-tg)*-30} 0)"><rect x="${x+4}" y="${B+62}" width="${150*tg}" height="8" fill="${t.acc}"/>${tagline(x+4,B+150,xend-x-4,t)}</g>`;
+ if(HD){ const th=st?1:ease((T-2.65)/0.6); const cx=W/2, cy=B+300, pw=600, ph=96;
+   const ix=cx-pw/2+40, iy=cy-26;
+   s+=`<g opacity="${th}" transform="translate(0 ${(1-th)*34})">
+    <rect x="${cx-pw/2}" y="${cy-ph/2}" width="${pw}" height="${ph}" rx="${ph/2}" fill="${t.mono?'none':'rgba(255,255,255,0.06)'}" stroke="${t.acc}" stroke-width="3"/>
+    <rect x="${ix}" y="${iy}" width="52" height="52" rx="15" fill="none" stroke="${t.ink}" stroke-width="5"/>
+    <circle cx="${ix+26}" cy="${iy+26}" r="12" fill="none" stroke="${t.ink}" stroke-width="5"/>
+    <circle cx="${ix+40}" cy="${iy+12}" r="3.6" fill="${t.ink}"/>
+    <text x="${ix+76}" y="${cy+18}" font-family="Manrope" font-weight="700" font-size="50" letter-spacing="1" fill="${t.ink}">@geotahlil.uz</text></g>`; }
  return {svg:s,W,H};
 }
 Promise.all([document.fonts.load('800 250px Manrope'),document.fonts.load('700 50px Manrope')]).then(()=>{
