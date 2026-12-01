@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:transparent}svg{display:block}</style></head><body><div id="out"></div>
+<script>
+const C={
+ light:{bg:'#f6f1e6',ink:'#10233f',oc1:'#57a7dd',oc2:'#0f3a72',grid:'rgba(255,255,255,.4)',land:'#9cc47e',acc:'#c9a45c',body:'#f4f1ea',tag:'#5b6b82',bb:'#10233f',bf:'#f4f1ea',mono:0},
+ dark:{bg:'url(#sky)',ink:'#f4f1ea',oc1:'#5aaee6',oc2:'#0d3466',grid:'rgba(255,255,255,.4)',land:'#a9d08a',acc:'#e9c97f',body:'#f4f1ea',tag:'#9fb2d0',bb:'#f4f1ea',bf:'#10233f',mono:0},
+ shaffof_toq:{bg:null,ink:'#10233f',oc1:'#57a7dd',oc2:'#0f3a72',grid:'rgba(255,255,255,.4)',land:'#9cc47e',acc:'#c9a45c',body:'#f4f1ea',tag:'#5b6b82',bb:'#10233f',bf:'#f4f1ea',mono:0},
+ shaffof_oq:{bg:null,ink:'#ffffff',oc1:'#5aaee6',oc2:'#0d3466',grid:'rgba(255,255,255,.4)',land:'#a9d08a',acc:'#e9c97f',body:'#ffffff',tag:'#e6ecf5',bb:'#ffffff',bf:'#10233f',mono:0},
+ qora:{bg:'#ffffff',ink:'#111111',acc:'#111111',body:'#ffffff',tag:'#111111',bb:'#111111',bf:'#ffffff',mono:1},
+ oq_qorada:{bg:'#111111',ink:'#ffffff',acc:'#ffffff',body:'#111111',tag:'#ffffff',bb:'#ffffff',bf:'#111111',mono:1}};
+let UID=0;
+function globe(cx,cy,R,W,t){ // ring outer radius R, ring width W, globe inside
+  const id='g'+(UID++), ri=R-W-Math.max(4,R*0.05), r=R-W/2;
+  if(t.mono) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${t.ink}" stroke-width="${W}"/>
+   <g fill="none" stroke="${t.ink}" stroke-width="${ri*0.07}"><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${ri}"/></clipPath><g clip-path="url(#${id})">
+   <ellipse cx="${cx}" cy="${cy}" rx="${ri*0.42}" ry="${ri}"/><line x1="${cx}" y1="${cy-ri}" x2="${cx}" y2="${cy+ri}"/><line x1="${cx-ri}" y1="${cy}" x2="${cx+ri}" y2="${cy}"/>
+   <ellipse cx="${cx}" cy="${cy-ri*0.52}" rx="${ri*0.86}" ry="${ri*0.14}"/><ellipse cx="${cx}" cy="${cy+ri*0.52}" rx="${ri*0.86}" ry="${ri*0.14}"/></g></g>`;
+  return `<defs><radialGradient id="o${id}" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="${t.oc1}"/><stop offset="1" stop-color="${t.oc2}"/></radialGradient><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${ri}"/></clipPath></defs>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${t.ink}" stroke-width="${W}"/>
+  <circle cx="${cx}" cy="${cy}" r="${ri}" fill="url(#o${id})"/>
+  <g clip-path="url(#${id})" fill="none" stroke="${t.grid}" stroke-width="${ri*0.035}">
+   <ellipse cx="${cx}" cy="${cy}" rx="${ri*0.38}" ry="${ri}"/><ellipse cx="${cx}" cy="${cy}" rx="${ri*0.74}" ry="${ri}"/><line x1="${cx}" y1="${cy-ri}" x2="${cx}" y2="${cy+ri}"/>
+   <ellipse cx="${cx}" cy="${cy-ri*0.5}" rx="${ri*0.87}" ry="${ri*0.13}"/><ellipse cx="${cx}" cy="${cy+ri*0.5}" rx="${ri*0.87}" ry="${ri*0.13}"/><line x1="${cx-ri}" y1="${cy}" x2="${cx+ri}" y2="${cy}"/>
+   <g transform="translate(${cx-ri} ${cy-ri}) scale(${ri/100})" fill="${t.land}" stroke="none" opacity=".92"><path d="M22 52c14-12 26-8 36-2s22 4 30-4 18-2 22 8-6 16-16 16-14 12-28 10-20-14-32-12-22-2-12-16z"/><path d="M104 104c10-6 22-2 28 6s-2 20-14 22-24-2-26-12 4-12 12-16z"/><path d="M40 120c8-4 16 0 18 8s-6 14-14 12-12-14-4-20z"/></g>
+  </g>`;
+}
+function sat(x,y,s,t){const k=t.mono?t.ink:t.ink, pf=t.mono?t.body:t.acc;
+  return `<g transform="translate(${x} ${y}) rotate(-28) scale(${s})"><rect x="-72" y="-12" width="46" height="24" rx="2" fill="${pf}" stroke="${k}" stroke-width="3"/><line x1="-57" y1="-12" x2="-57" y2="12" stroke="${k}" stroke-width="2"/><line x1="-42" y1="-12" x2="-42" y2="12" stroke="${k}" stroke-width="2"/><rect x="26" y="-12" width="46" height="24" rx="2" fill="${pf}" stroke="${k}" stroke-width="3"/><line x1="41" y1="-12" x2="41" y2="12" stroke="${k}" stroke-width="2"/><line x1="56" y1="-12" x2="56" y2="12" stroke="${k}" stroke-width="2"/><line x1="-26" y1="0" x2="26" y2="0" stroke="${k}" stroke-width="4"/><rect x="-15" y="-18" width="30" height="36" rx="5" fill="${t.body}" stroke="${k}" stroke-width="3.5"/><path d="M-8 18 L0 30 L8 18 Z" fill="${k}"/></g>`}
+function gtMark(cx,cy,sc,col,ol){const R=250*sc,W=64*sc,BY=cy-40*sc,ang=Math.asin(40/250)*180/Math.PI;const pt=a=>{a=a*Math.PI/180;return[cx+R*Math.cos(a),cy-R*Math.sin(a)]};const[x0,y0]=pt(ang+34),[x1,y1]=pt(ang);const bl=cx-160*sc,br=cx+R+W/2;const o=ol?` stroke="${ol[0]}" stroke-width="${ol[1]}"`:'';
+ return `<path d="M${x0} ${y0}A${R} ${R} 0 1 0 ${x1} ${y1}" fill="none" stroke="${ol?ol[0]:col}" stroke-width="${W+(ol?ol[1]:0)}"/><rect x="${bl}" y="${BY-W/2}" width="${br-bl}" height="${W}" fill="${col}"${o}/><rect x="${cx-W/2-20*sc}" y="${BY}" width="${W}" height="${205*sc}" fill="${col}"${o}/>`}
+function badge(cx,cy,r,t){const bg=t.bb,fg=t.bf,rot=-22,rx=r*0.82,ry=r*0.22;
+ const e=tt=>{const a=tt*Math.PI/180,x=rx*Math.cos(a),y=ry*Math.sin(a),q=rot*Math.PI/180;return[cx+x*Math.cos(q)-y*Math.sin(q),cy+x*Math.sin(q)+y*Math.cos(q)]};const[dx,dy]=e(-32);
+ const ring=t.mono?fg:t.acc;
+ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${bg}"/>${t.mono?'':`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${t.acc}" stroke-width="${r*0.035}"/>`}
+ <circle cx="${cx}" cy="${cy}" r="${r*0.9}" fill="none" stroke="${ring}" stroke-width="${r*0.01}" opacity=".6"/>
+ <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${cx} ${cy})" fill="none" stroke="${ring}" stroke-width="${r*0.022}"/>
+ ${gtMark(cx,cy,r*0.0021,bg,[bg,r*0.07])}${gtMark(cx,cy,r*0.0021,fg)}<circle cx="${dx}" cy="${dy}" r="${r*0.05}" fill="${ring}" stroke="${bg}" stroke-width="${r*0.025}"/>`}
+let M;
+function wordmark(x,B,t){ // returns {svg, w, top}
+ const F=M.F, LS=M.LS, SW=M.SW; let s='';
+ const xG=x, xe=xG+M.wG, xo=xe+M.we, xt=xo+M.wo, xs=xt+M.wt+M.sp-6, xl=xs+SW+M.sp-4, xend=xl+M.wl;
+ const ocx=xo+M.wo/2-LS/2, ocy=B-M.XH/2, oR=M.oW/2*1.07;
+ const sx=xs+SW/2, sy=B-M.ASC-62;
+ s+=`<path d="M${ocx+oR*0.55} ${ocy-oR*0.95} Q${(ocx+sx)/2} ${B-M.ASC-280} ${sx-62} ${sy-22}" fill="none" stroke="${t.acc}" stroke-width="6" stroke-dasharray="3 18" stroke-linecap="round"/>`;
+ s+=`<text x="${xG}" y="${B}" font-family="Manrope" font-weight="800" font-size="${F}" letter-spacing="${LS}" fill="${t.ink}">Ge</text>`;
+ s+=globe(ocx,ocy,oR,SW*0.5,t);
+ s+=`<text x="${xt}" y="${B}" font-family="Manrope" font-weight="800" font-size="${F}" letter-spacing="${LS}" fill="${t.ink}">tahl</text>`;
+ s+=`<rect x="${xs}" y="${B-M.XH}" width="${SW}" height="${M.XH}" fill="${t.ink}"/><text x="${xl}" y="${B}" font-family="Manrope" font-weight="800" font-size="${F}" fill="${t.ink}">l</text>`;
+ s+=`<g fill="none" stroke="${t.acc}" stroke-width="4.5" stroke-linecap="round"><path d="M${sx-14} ${sy+46} q14 11 28 0"/><path d="M${sx-25} ${sy+60} q25 18 50 0"/></g>${sat(sx,sy,1.08,t)}`;
+ return {svg:s,w:xend-x,top:B-M.ASC-140};
+}
+function tagline(x,y,w,t,anchor){return `<text x="${anchor=='middle'?x+w/2:x}" y="${y}" ${anchor=='middle'?'text-anchor="middle"':''} font-family="Manrope" font-weight="700" font-size="50" letter-spacing="15" fill="${t.tag}" textLength="${w}" lengthAdjust="spacing">GIS · MASOFADAN ZONDLASH</text>`}
+function frame(id,W,H,t,inner){return `<svg id="${id}" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="sky" cx="40%" cy="40%" r="85%"><stop offset="0" stop-color="#13254a"/><stop offset="1" stop-color="#050a18"/></radialGradient></defs>${t.bg?`<rect width="${W}" height="${H}" fill="${t.bg}"/>`:''}${inner}</svg>`}
+
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), clamp=x=>x<0?0:x>1?1:x;
+const backOut=x=>{x=clamp(x);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function logoH(t,time){ // returns {svg,W,H}; time in seconds (null = static full)
+ const st=time==null; const T=st?99:time;
+ const B=470,br=215,Mg=150,bx=Mg+br,by=(B-M.ASC+B+150)/2+5,x=bx+br+95;
+ const F=M.F,LS=M.LS,SW=M.SW;
+ const xG=x,xe=xG+M.wG,xo=xe+M.we,xt=xo+M.wo,xs=xt+M.wt+M.sp-6,xl=xs+SW+M.sp-4,xend=xl+M.wl;
+ const ocx=xo+M.wo/2-LS/2,ocy=B-M.XH/2,oR=M.oW/2*1.07, sx=xs+SW/2, sy=B-M.ASC-62;
+ const W=Math.round(xend+Mg), H=860;
+ const P0=[ocx+oR*0.55,ocy-oR*0.95], P1=[(ocx+sx)/2,B-M.ASC-280], P2=[sx-62,sy-22];
+ const q=(u)=>[(1-u)*(1-u)*P0[0]+2*(1-u)*u*P1[0]+u*u*P2[0],(1-u)*(1-u)*P0[1]+2*(1-u)*u*P1[1]+u*u*P2[1]];
+ const sb=backOut((T-0.0)/0.7), tr=ease((T-0.45)/0.9), tu=ease((T-1.25)/1.0), tg=ease((T-1.7)/0.7), sg=st?1:clamp((T-2.25)/0.3);
+ let s='';
+ // badge
+ s+=`<g transform="translate(${bx} ${by}) scale(${sb}) rotate(${(1-clamp((T)/0.7))*-25}) translate(${-bx} ${-by})" opacity="${clamp(T/0.25)}">${badge(bx,by,br,t)}</g>`;
+ // text reveal mask
+ const id='rv'+(UID++), tid='tm'+(UID++);
+ s+=`<defs><clipPath id="${id}"><rect x="${x-20}" y="0" width="${(xend-x+60)*tr}" height="${H}"/></clipPath>
+   <mask id="${tid}"><path d="M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}" pathLength="1000" fill="none" stroke="#fff" stroke-width="20" stroke-dasharray="${1000*tu} 2000"/></mask></defs>`;
+ s+=`<path d="M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}" fill="none" stroke="${t.acc}" stroke-width="6" stroke-dasharray="3 18" stroke-linecap="round" mask="url(#${tid})"/>`;
+ s+=`<g clip-path="url(#${id})">`;
+ s+=`<text x="${xG}" y="${B}" font-family="Manrope" font-weight="800" font-size="${F}" letter-spacing="${LS}" fill="${t.ink}">Ge</text>`;
+ s+=globe(ocx,ocy,oR,SW*0.5,t);
+ s+=`<text x="${xt}" y="${B}" font-family="Manrope" font-weight="800" font-size="${F}" letter-spacing="${LS}" fill="${t.ink}">tahl</text>`;
+ s+=`<rect x="${xs}" y="${B-M.XH}" width="${SW}" height="${M.XH}" fill="${t.ink}"/><text x="${xl}" y="${B}" font-family="Manrope" font-weight="800" font-size="${F}" fill="${t.ink}">l</text></g>`;
+ // satellite travelling
+ if(tu>0){ let [px,py]=q(tu); px+=62*Math.pow(tu,6); py+=22*Math.pow(tu,6);
+   const sc=1.08*(0.55+0.45*tu);
+   s+=sat(px,py,sc,t);
+   if(sg>0){ s+=`<g fill="none" stroke="${t.acc}" stroke-width="4.5" stroke-linecap="round" opacity="${sg}"><path d="M${sx-14} ${sy+46} q14 11 28 0"/><path d="M${sx-25} ${sy+60} q25 18 50 0" opacity="${st?1:clamp((T-2.45)/0.3)}"/></g>`;}
+ }
+ s+=`<g opacity="${tg}" transform="translate(${(1-tg)*-30} 0)"><rect x="${x+4}" y="${B+62}" width="${150*tg}" height="8" fill="${t.acc}"/>${tagline(x+4,B+150,xend-x-4,t)}</g>`;
+ return {svg:s,W,H};
+}
+Promise.all([document.fonts.load('800 250px Manrope'),document.fonts.load('700 50px Manrope')]).then(()=>{
+ const F=250,LS=-5,cv=document.createElement('canvas').getContext('2d');cv.font=`800 ${F}px Manrope`;cv.letterSpacing=LS+'px';const m=s=>cv.measureText(s);
+ const om=m('o');
+ M={F,LS,SW:Math.round(F*0.168),sp:20,XH:m('x').actualBoundingBoxAscent,ASC:m('l').actualBoundingBoxAscent,
+    wG:m('G').width,we:m('e').width,wo:m('o').width,wt:m('tahl').width,wl:m('l').width,oW:om.actualBoundingBoxLeft+om.actualBoundingBoxRight};
+ const out=document.getElementById('out'); const ids=[];
+ for(const k of Object.keys(C)){const t=C[k];
+  // H horizontal
+  {const B=470,br=215,Mg=150,bx=Mg+br,by=(B-M.ASC+B+150)/2+5,x=bx+br+95;const w=wordmark(x,B,t);const W=Math.round(x+w.w+Mg);
+   out.insertAdjacentHTML('beforeend',frame('H_'+k,W,860,t,badge(bx,by,br,t)+w.svg+`<rect x="${x+4}" y="${B+62}" width="150" height="8" fill="${t.acc}"/>`+tagline(x+4,B+150,w.w-4,t)));ids.push('H_'+k);}
+  // V vertical
+  {const W=1600,H=1600,br=300,by=400;const x=(W-1380)/2,B=1080;const w=wordmark(0,0,t);const x2=(W-w.w)/2;const ww=wordmark(x2,B,t);
+   out.insertAdjacentHTML('beforeend',frame('V_'+k,W,H,t,badge(W/2,by,br,t)+ww.svg+`<rect x="${W/2-75}" y="${B+60}" width="150" height="8" fill="${t.acc}"/>`+tagline(x2,B+150,ww.w,t)));ids.push('V_'+k);}
+  // W wordmark only
+  {const B=520;const w0=wordmark(0,0,t);const W=Math.round(w0.w+300);const ww=wordmark(150,B,t);
+   out.insertAdjacentHTML('beforeend',frame('W_'+k,W,820,t,ww.svg+tagline(150,B+140,ww.w,t)));ids.push('W_'+k);}
+  // B badge only
+  {out.insertAdjacentHTML('beforeend',frame('B_'+k,1200,1200,t,badge(600,600,520,t)));ids.push('B_'+k);}
+ }
+ window.IDS=ids; document.body.dataset.ready=1; window.READY=1;
+});
+</script></body></html>
