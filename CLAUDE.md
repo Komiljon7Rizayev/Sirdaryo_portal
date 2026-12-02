@@ -15,3 +15,14 @@ Foydalanuvchining barcha xaritalari, postlari, videolari va ma'lumot materiallar
   har doim chiqadi.
 - Burchakdagi panel kichik, faqat logo; manzillar faqat oxirgi outroda (`brand/generator/video_brendlash.sh`).
 - Yangi logo varianti o'ylab topmang; ranglar va shakl `BRAND.md` dagidek.
+
+## Boshqa platforma loyihalari bilan muvofiqlik (doimiy)
+
+Foydalanuvchi Geotahlil kontentini uch joyda yuritadi: Instagram (shu sessiya/repo),
+LinkedIn ("LinkedIn akkaunt" sessiyasi, `D:\Cloude_project\linkedin\`) va YouTube
+("YouTube kanal ochish" sessiyasi, `D:\Cloude_project\brand\geotahlil\youtube\`).
+Yangi kontent rejalashtirishdan oldin `list_sessions` + `list_events` orqali o'sha
+sessiyalardagi so'nggi ishlarni tekshiring: mavzular takrorlanmasin, bitta video
+uch platformaga moslab chiqarilsin (IG Reels / YT Shorts 9:16, LinkedIn 4:5, YT 16:9).
+Bajarilgan: Orol 1996–2026 (IG Reels), O'zbekiston relyef xaritasi karuseli (LinkedIn qoralama),
+YouTube kanal banner/logo (video hali yo'q).
