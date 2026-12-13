@@ -641,7 +641,7 @@ html[data-theme="light"]{--x-bg:#f3f6f9;--x-bg2:#f8fafc;--x-card2:#eaf1f6;--x-li
       <label id="t_ndw" hidden><input type="checkbox" id="t_nd">Haqiqiy NDVI rasteri (Sentinel-2)</label>
       <input type="checkbox" id="t_sat" hidden aria-hidden="true"><!-- fon endi Maps tugmasida -->
       <label><input type="checkbox" id="t_lab" checked>Tuman nomlari (yaqinlashtirganda)</label>
-      <label><input type="checkbox" id="t_wat">Yaqinda suv kelgan dalalar</label>
+      <label><input type="checkbox" id="t_wat">Namligi keskin oshgan dalalar</label>
     </section>
     <section class="box" id="state"></section>
   </aside>
@@ -1199,7 +1199,7 @@ window.__FC_I18N={
 "Qo'shimcha qatlamlar":["Extra layers","Дополнительные слои","အပိုအလွှာများ"],
 "Sun'iy yo'ldosh surati (fon)":["Satellite image (background)","Спутниковый снимок (фон)","ဂြိုဟ်တုပုံ (နောက်ခံ)"],
 "Tuman nomlari (yaqinlashtirganda)":["District names (when zoomed in)","Названия сёл (при приближении)","ကျေးရွာအမည်များ (ချဲ့ကြည့်သောအခါ)"],
-"Yaqinda suv kelgan dalalar":["Fields that recently received water","Поля, недавно получившие воду","မကြာသေးမီက ရေရောက်သော လယ်ကွက်များ"],
+"Namligi keskin oshgan dalalar":["Fields with a sharp rise in moisture","Поля с резким ростом влажности","မကြာသေးမီက ရေရောက်သော လယ်ကွက်များ"],
 "Prognoz ma'lumotlari yuklanmoqda…":["Loading forecast data…","Загрузка данных прогноза…","ခန့်မှန်းချက်ဒေတာ ရယူနေသည်…"],
 "Konturlar chizilmoqda…":["Drawing the fields…","Отрисовка полей…","လယ်ကွက်များ ဆွဲနေသည်…"],
 "Ma'lumot yuklanmadi ({0}). Sahifani yangilang.":["Data did not load ({0}). Refresh the page.","Данные не загрузились ({0}). Обновите страницу.","ဒေတာ မရယူနိုင်ပါ ({0})။ စာမျက်နှာကို ပြန်ဖွင့်ပါ။"],
@@ -1312,7 +1312,7 @@ window.__FC_I18N={
 "{0} kun oldin":["{0} days ago","{0} дней назад","လွန်ခဲ့သော {0} ရက်"],
 "Ekin bosqichi":["Crop stage","Стадия посева","သီးနှံအဆင့်"],
 "Belgilar":["Flags","Отметки","အမှတ်အသားများ"],
-"suv kelgan (namlik oshgan)":["received water (moisture rose)","получило воду (влажность выросла)","ရေရောက်ပြီး (အစိုဓာတ်တက်)"],
+"namligi keskin oshgan (sug'orish, sho'r yuvish)":["sharp moisture rise (irrigation, salt leaching)","резкий рост влажности (полив, промывка)","ရေရောက်ပြီး (အစိုဓာတ်တက်)"],
 "surat kam — ishonch past":["few images — low confidence","мало снимков — низкая надёжность","ပုံနည်း — ယုံကြည်မှုနည်း"],
 "odatiy":["ordinary","обычное","ပုံမှန်"],
 "Manba":["Source","Источник","ရင်းမြစ်"],
@@ -2012,7 +2012,7 @@ function stateBox(){
     '<div class="row"><span>'+L("Oxirgi sun'iy yo'ldosh surati")+'</span><b>'+ds(META.last_real||META.last_s2)+'</b></div>'+
     '<div class="row"><span>'+L("Ob-havo ma'lumoti (shu sanagacha)")+'</span><b>'+ds(META.weather_to)+'</b></div>'+
     '<div class="row"><span>'+L("Dalalar soni")+'</span><b>'+f(META.nf)+'</b></div>'+
-    '<div class="row"><span>'+L("Yaqinda suv kelgan dalalar")+'</span><b>'+f(C.jump)+'</b></div>'+
+    '<div class="row"><span>'+L("Namligi keskin oshgan dalalar")+'</span><b>'+f(C.jump)+'</b></div>'+
     '<div class="row"><span>'+L("30 kun surati yo'q (ishonch past)")+'</span><b>'+f(C.low_conf)+'</b></div>'+
     '<div class="row" style="margin-top:4px"><span>'+L("Ekinlar hozir qaysi bosqichda")+'</span></div><div class="stg">'+ks.map(function(k,i){return '<span style="width:'+(s[k]/tt*100)+'%;background:'+STC[i]+'"></span>'}).join('')+'</div>'+
     '<div class="stgl">'+ks.map(function(k,i){return s[k]/tt<0.005?'':'<span><i style="background:'+STC[i]+'"></i>'+L(STGK[i])+' '+f(s[k]/tt*100,0)+' %</span>'}).join('')+'</div>';
@@ -2027,7 +2027,7 @@ function pcard(){
     '<dl><dt>'+L("Me'yordan past bo'lish ehtimoli")+' ('+dD(S.d)+')</dt><dd class="'+(pb>0.6?'dn':pb<0.4?'up':'')+'">'+(pb==null?'—':'≈ '+f(pb*100,0)+' %')+'</dd>'+
     '<dt>'+L("Oxirgi bulutsiz surat")+'</dt><dd>'+iv(lastObs(c))+(dy<255?' <span class="tag">'+(dy===0?L("shu o'nkunlik"):L("{0} kun oldin",dy))+'</span>':'')+'</dd>'+
     '<dt>'+L("Ekin bosqichi")+'</dt><dd>'+(st<4?L(STGK[st]):'—')+'</dd>'+
-    '<dt>'+L("Belgilar")+'</dt><dd>'+(fl&1?'<span class="tag w">'+L("suv kelgan (namlik oshgan)")+'</span> ':'')+(fl&2?'<span class="tag l">'+L("surat kam — ishonch past")+'</span>':'')+(!(fl&3)?'<span class="tag">'+L("odatiy")+'</span>':'')+'</dd></dl>';
+    '<dt>'+L("Belgilar")+'</dt><dd>'+(fl&1?'<span class="tag w">'+L("namligi keskin oshgan (sug'orish, sho'r yuvish)")+'</span> ':'')+(fl&2?'<span class="tag l">'+L("surat kam — ishonch past")+'</span>':'')+(!(fl&3)?'<span class="tag">'+L("odatiy")+'</span>':'')+'</dd></dl>';
   $('pcx').onclick=function(){pick(-1)};
 }
 /* ---------- tabs ---------- */
