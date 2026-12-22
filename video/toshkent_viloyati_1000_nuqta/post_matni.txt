@@ -1,0 +1,17 @@
+Toshkent viloyatini 1000 ta nuqtaga bo'lsak, nechtasi qurilish bo'ladi? 🛰️
+
+1 nuqta = 15 km² yer. 2017 va 2025-yilni solishtirdik:
+
+🌿 O't va butazor: 51% → 52%
+🌾 Ekin maydonlari: 32% → 32%
+🏘 Qurilgan yer: 8,6% → 9,7%
+
+Boshqa turlar yildan-yilga o'zgarib turadi. Barqaror o'sgani bitta: qurilgan yer, 8 yilda +165 km².
+
+Keyingisi qaysi viloyat bo'lsin? Izohda yozing 👇
+
+Tashkent region in 1,000 dots: what changed from 2017 to 2025?
+
+📡 Ma'lumot: Impact Observatory, Esri (Sentinel-2, 10 m, CC BY 4.0). Toshkent shahri kirmagan. Relyef balandligi ko'rgazmali oshirilgan.
+
+#Geotahlil #Toshkentviloyati #GIS #Sentinel2 #LandCover

@@ -29,7 +29,7 @@ YouTube kanal banner/logo (video hali yo'q).
 
 ## Namuna videolar bilan ishlash (doimiy)
 
-Foydalanuvchi namuna yuborsa, undan faqat g'oya darajasi va sifat olinadi. Joylashuv, animatsiya va
-infografika turi namunaga **o'xshab qolmasin**: har safar o'zgacha, o'zimizning konsept. Ulushlar kam
-o'zgargan bo'lsa foiz jadvali emas, haqiqiy suratda ko'rinadigan voqeani ko'rsating.
-Ishlab turgan usul: `video/toshkent_viloyati_2017_2026/` (Sentinel-2 + 3D relyef, 2017–2026).
+Foydalanuvchi namuna yuborsa, **mazmuni va hikoya tartibi namunadagidek qoladi, dizayni esa boshqacha bo'ladi**:
+rang, joylashuv, infografika shakli va harakat o'zimizniki. Aynan ko'chirma ham, butunlay boshqa mavzu ham noto'g'ri.
+Misol: `video/toshkent_viloyati_1000_nuqta/` (yer qoplami taqqosi, ustunlar o'rniga 1000 nuqtali doiralar).
+Qo'shimcha usul: `video/toshkent_viloyati_2017_2026/` (sun'iy yo'ldosh surati ustida 3D parvoz).
