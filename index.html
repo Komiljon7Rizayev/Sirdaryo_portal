@@ -20,16 +20,16 @@
 <link rel="stylesheet" href="style.css?v=099a70be">
 </head>
 <body>
-<a class="skip" href="#say" data-t="skip"></a>
+<a class="skip" href="#say" data-t="skip">Asosiy maʼlumotga oʻtish</a>
 <header class="top">
-  <div class="brand"><img src="img/smc_logo.png" width="66" height="42" alt="Space Monitoring Center"><p><b data-t="brand"></b><span data-t="brand2"></span></p></div>
+  <div class="brand"><img src="img/smc_logo.png" width="66" height="42" alt="Space Monitoring Center"><p><b data-t="brand">Sirdaryo dalalari</b><span data-t="brand2">1–3 oylik oʻsimlik qoplami prognozi</span></p></div>
   <nav class="tabs" id="tabs">
-    <button type="button" data-mode="fc" aria-pressed="true" data-t="tabFc"></button>
-    <button type="button" data-mode="exam" aria-pressed="false" data-t="tabExam"></button>
+    <button type="button" data-mode="fc" aria-pressed="true" data-t="tabFc">Prognoz</button>
+    <button type="button" data-mode="exam" aria-pressed="false" data-t="tabExam">Tekshiruv</button>
   </nav>
   <div class="tools">
-    <button type="button" class="txt" id="openDist" data-t="dist"></button>
-    <button type="button" class="txt" id="openHow"><span class="lg" data-t="how"></span><span class="sm" data-t="howS"></span></button>
+    <button type="button" class="txt" id="openDist" data-t="dist">Tumanlar</button>
+    <button type="button" class="txt" id="openHow"><span class="lg" data-t="how">Usul va aniqlik</span><span class="sm" data-t="howS">Usul</span></button>
     <div class="lang" id="lang" role="group" aria-label="Til / Language / Язык">
       <button type="button" data-l="uz" lang="uz">Oʻz</button><button type="button" data-l="en" lang="en">En</button><button type="button" data-l="ru" lang="ru">Ру</button>
     </div>
@@ -75,7 +75,7 @@
   <div class="swipe" id="swipe" hidden><span class="tagL" id="tagL"></span><span class="tagR" id="tagR"></span>
     <button type="button" id="knob" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-ta="swipeLabel"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10.5 8.5L5 14l5.5 5.5M17.5 8.5L23 14l-5.5 5.5"/></svg></button></div>
   <div class="tip" id="tip" hidden></div>
-  <div class="load" id="load" role="status"><p id="loadTxt"></p><div class="bar"><i id="loadBar"></i></div></div>
+  <div class="load" id="load" role="status"><p id="loadTxt">Dalalar yuklanmoqda</p><div class="bar"><i id="loadBar"></i></div></div>
   <p class="credit" id="credit"></p>
 </main>
 
@@ -88,10 +88,10 @@
 <dialog class="sheet" id="sheetDist"><div class="shead"><h2 data-t="distTitle"></h2><button type="button" class="x" data-close data-ta="close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></div><div class="sbody" id="distBody"></div></dialog>
 <dialog class="sheet" id="sheetHow"><div class="shead"><h2 data-t="howTitle"></h2><button type="button" class="x" data-close data-ta="close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9"/></svg></button></div><div class="sbody prose" id="howBody"></div></dialog>
 <noscript>Portal JavaScript bilan ishlaydi. · This portal needs JavaScript. · Для работы портала нужен JavaScript.</noscript>
-<script src="lib/maplibre-gl.js?v=2887cdf4"></script>
+<script async id="gl" onerror="this.dataset.bad=1" src="lib/maplibre-gl.js?v=2887cdf4"></script>
 <script src="lib/earcut.min.js?v=3c715bdc"></script>
 <script src="i18n.js?v=31f646f7"></script>
 <script src="how.js?v=76d86842"></script>
-<script src="app.js?v=797e4329"></script>
+<script src="app.js?v=998438fc"></script>
 </body>
 </html>

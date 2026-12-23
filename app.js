@@ -329,7 +329,7 @@ const pad = p => { const r = st.sel.t === 'r'; if (flat.matches) return { top: 1
 const fit = (b, ms = 800) => map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(26), duration: calm.matches ? 0 : ms });
 function setLang(l) {
   st.lang = l; W = L[l]; document.documentElement.lang = l; document.title = W.title; pressed($('#lang'), 'l', l); $$('[data-t]').forEach(e => { e.textContent = W[e.dataset.t] || ''; }); $$('[data-ta]').forEach(e => { e.setAttribute('aria-label', W[e.dataset.ta] || ''); if (e.tagName === 'BUTTON') e.title = W[e.dataset.ta] || ''; }); $$('#lead button').forEach(b => { b.textContent = W.days(b.dataset.h * 10); }); $('#flow').setAttribute('aria-label', W.flowLabel); setCredit(); $('#play').setAttribute('aria-label', W.play); setMore(document.body.classList.contains('open'));
-  if (!M) return; const s = $('#scope'); s.replaceChildren(new Option(W.region, 'r'), ...M.V.map((v, i) => i).sort((a, b) => dName(a).localeCompare(dName(b), l)).map(i => new Option(dName(i), i))); for (const o of labels) o.set(); select(st.sel, false); if ($('#sheetDist').open) buildDist(); if ($('#sheetHow').open) buildHow();
+  if (!live) { loadWords(); return; } const s = $('#scope'); s.replaceChildren(new Option(W.region, 'r'), ...M.V.map((v, i) => i).sort((a, b) => dName(a).localeCompare(dName(b), l)).map(i => new Option(dName(i), i))); for (const o of labels) o.set(); select(st.sel, false); if ($('#sheetDist').open) buildDist(); if ($('#sheetHow').open) buildHow();
 }
 const setMore = on => { document.body.classList.toggle('open', on); $('#more').textContent = on ? W.less : W.more; $('#more').setAttribute('aria-expanded', on); };
 const setCredit = () => { $('#credit').textContent = W.credit + (st.sat ? W.creditSat : ''); };
@@ -340,15 +340,17 @@ function buildDist() {
   row(W.region, 0, true); M.V.map((v, i) => i).sort((a, b) => M.S[b + 1].ha - M.S[a + 1].ha).forEach(i => row(dName(i), i + 1)); t.append(th, tb); const wr = el('div'); wr.style.overflowX = 'auto'; wr.append(t); $('#distBody').replaceChildren(wr);
 }
 function buildHow() { $('#howBody').innerHTML = I18N.fix(HOW[st.lang](M, { n0, n1, n2, W })); }
-let down = false;
-function fail(e) { down = true; console.error(e); const l = $('#load'); l.classList.remove('off'); $('#loadTxt').textContent = /webgl|DecompressionStream/i.test(e.message) ? W.noGl : W.loadFail; $('.bar').hidden = true; }
+let down = false, live = false, pct = 0, why = '';
+const loadWords = () => { $('#loadTxt').textContent = why ? W[why] : W.loading(pct); };
+function fail(e) { down = true; console.error(e); why = /webgl|DecompressionStream/i.test(e.message) ? 'noGl' : 'loadFail'; loadWords(); $('#load').classList.remove('off'); $('.bar').hidden = true; }
+const lib = () => new Promise((ok, no) => { const s = $('#gl'), bad = () => no(new Error('the map library did not arrive')); if (window.maplibregl) ok(); else if (s.dataset.bad) bad(); else { s.addEventListener('load', ok); s.addEventListener('error', bad); } });
 
 /* ---------- start ---------- */
 async function start() {
   const q = new URLSearchParams(location.hash.slice(1)); setLang(['uz', 'en', 'ru'].includes(q.get('l')) ? q.get('l') : 'uz');
   if (!document.createElement('canvas').getContext('webgl2')) throw new Error('webgl2');
-  M = await (await fetch('d/meta.json', { cache: 'no-cache' })).json(); const tot = M.bytes[0] + M.bytes[1], got = [0, 0], prog = i => n => { if (down) return; got[i] = n; const p = Math.round(100 * (got[0] + got[1]) / tot); $('#loadTxt').textContent = W.loading(Math.min(99, p)); $('#loadBar').style.width = p + '%'; }; prog(0)(0);
-  const [g, f, base] = await Promise.all([raw('d/geom.bin', prog(0)), raw('d/frames.bin', prog(1)), fetch('d/base.json?v=' + M.v).then(r => r.json())]); G = { ...unpackGeom(g), ...unpackFrames(f) };
+  M = await (await fetch('d/meta.json', { cache: 'no-cache' })).json(); const tot = M.bytes[0] + M.bytes[1], got = [0, 0], prog = i => n => { if (down) return; got[i] = n; pct = Math.min(99, Math.round(100 * (got[0] + got[1]) / tot)); loadWords(); $('#loadBar').style.width = pct + '%'; }; prog(0)(0);
+  const [g, f, base] = await Promise.all([raw('d/geom.bin', prog(0)), raw('d/frames.bin', prog(1)), fetch('d/base.json?v=' + M.v).then(r => r.json()), lib()]); G = { ...unpackGeom(g), ...unpackFrames(f) };
   map = new maplibregl.Map({ container: 'map', antialias: true, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, minZoom: Math.min(screen.width, screen.height) < 600 || small() ? 5.2 : 7, maxZoom: 17, bounds: [[M.bbox[0], M.bbox[1]], [M.bbox[2], M.bbox[3]]], fitBoundsOptions: { padding: pad(26) }, maxBounds: [[62.5, 36.5], [74.7, 44.7]],
     style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#f6f8f7' } }] } }); map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
   await new Promise(r => map.on('load', r)); const A = (id, d) => map.addSource(id, { type: 'geojson', data: d }), line = (id, src, color, width, filter, extra) => map.addLayer({ id, type: 'line', source: src, ...(filter ? { filter } : {}), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': width, ...extra } }), zw = (...a) => ['interpolate', ['linear'], ['zoom'], ...a];
@@ -366,14 +368,14 @@ async function start() {
   base.place.features.sort((a, b) => a.properties.k - b.properties.k || b.properties.pop - a.properties.pop).forEach(f => { const p = f.properties; addLabel(p.k === 3 ? 2 : 1, f.geometry.coordinates, () => uzn(p.n[li[st.lang]] || p.n[0]), p.k === 1 ? 9.2 : p.k === 2 ? 9.8 : 11.6, p.k === 3 ? 'vil' : 'twn', 2); });
   document.documentElement.style.setProperty('--ramp', `linear-gradient(90deg,${Array.from({ length: 22 }, (_, b) => `${css(RAMP, b && (b + .5) * .04)} 0 ${((b + 1) / .22).toFixed(2)}%`).join(',')})`);
   wire(); const code = +q.get('t'), uid = +q.get('f'), d = M.dates.findIndex(x => x[0] === q.get('d')) + M.d0; if (q.get('v') === 'anom') { st.view = 'anom'; pressed($('#view'), 'v', 'anom'); }
-  layoutRiver(); $('#load').classList.add('off'); setLang(st.lang); const S0 = code ? { t: 'd', i: M.V.findIndex(v => v.code === code) } : uid ? { t: 'f', i: G.uid.indexOf(uid) } : null; if (S0 && S0.i >= 0) select(S0);
+  layoutRiver(); $('#load').classList.add('off'); live = true; setLang(st.lang); const S0 = code ? { t: 'd', i: M.V.findIndex(v => v.code === code) } : uid ? { t: 'f', i: G.uid.indexOf(uid) } : null; if (S0 && S0.i >= 0) select(S0);
   const fd = t0 => n => { layer.fade = calm.matches ? 1 : clamp((n - t0) / 500, 0, 1); map.triggerRepaint(); if (layer.fade < 1) requestAnimationFrame(fd(t0)); }; requestAnimationFrame(n => fd(n)(n));
   if (q.get('h')) { st.h = clamp(+q.get('h') / 10, 3, 9); pressed($('#lead'), 'h', st.h); setMode('exam'); if (d >= 1 && d <= 35) glide(d, 1); } else if (q.get('d') && d >= 0) { st.t = d; render(true); } else { render(true); setTimeout(() => { if (st.t === TODAY && !st.play) glide(NT - 1, 2200, refit); }, 700); }
   if (small()) requestAnimationFrame(() => requestAnimationFrame(() => look(0)));
   requestAnimationFrame(flow); if (document.fonts) document.fonts.ready.then(() => { for (const o of labels) o.w = 0; render(true); }); setTimeout(loadSpread, 2500); document.body.dataset.ready = 1;
 }
 function wire() {
-  $('#tabs').onclick = e => { const b = e.target.closest('button'); b && setMode(b.dataset.mode); }; $('#lang').onclick = e => { const b = e.target.closest('button'); b && setLang(b.dataset.l); };
+  $('#tabs').onclick = e => { const b = e.target.closest('button'); b && setMode(b.dataset.mode); };
   $('#view').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.view = b.dataset.v; st.focus = -1; pressed($('#view'), 'v', st.view); render(true); };
   $('#lead').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.h = +b.dataset.h; pressed($('#lead'), 'h', st.h); render(true); };
   $('#scen').onclick = e => { const b = e.target.closest('button'); if (!b) return; const a = st.scen, z = +b.dataset.s, t0 = performance.now(); pressed($('#scen'), 's', z); const f = n => { const p = calm.matches ? 1 : clamp((n - t0) / 350, 0, 1); st.scen = p < 1 ? lerp(a, z, p) : z; render(p === 1); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
@@ -391,5 +393,6 @@ function wire() {
   map.on('click', e => { const f = map.getZoom() >= 10.2 ? fieldAt(e.lngLat) : -1; if (f >= 0) return select({ t: 'f', i: f }, map.getZoom() < 12); const d = distAt(e.lngLat); if (d >= 0) select({ t: 'd', i: d }); });
   let ww = innerWidth; addEventListener('resize', () => { layoutRiver(); drops.length = 0; render(true); if (ww !== innerWidth) { ww = innerWidth; refit(); } }); addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog[open]') && st.sel.t !== 'r') $('#clear').click(); });
 }
+$('#lang').onclick = e => { const b = e.target.closest('button'); b && setLang(b.dataset.l); };       // works while the data is still on its way
 start().catch(fail);
 })();
